@@ -14,7 +14,7 @@
   "dependencies": {
     "@contextops/config": "workspace:*",
     "@contextops/storage": "workspace:*",
-    "hono": "^4.6.16",
+    "hono": "^4.13.23",
     "next": "^15.1.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
