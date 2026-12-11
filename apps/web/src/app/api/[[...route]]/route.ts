@@ -8,6 +8,14 @@ export const runtime = "nodejs";
 
 const app = new Hono().basePath("/api");
 
+// Session data holds raw prompts: refuse non-loopback Host headers (blocks DNS rebinding).
+const loopbackHosts = new Set(["localhost", "127.0.0.1", "[::1]"]);
+app.use("*", async (context, next) => {
+  const host = (context.req.header("host") ?? "").replace(/:\d+$/, "").toLowerCase();
+  if (!loopbackHosts.has(host)) return context.json({ error: "forbidden_host" }, 403);
+  await next();
+});
+
 app.get("/health", (context) =>
   context.json({
     ok: true,
