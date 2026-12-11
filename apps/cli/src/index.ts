@@ -401,7 +401,9 @@ const toCsv = (rows: Record<string, unknown>[]) => {
 };
 
 const csvCell = (value: unknown) => {
-  const text = String(value ?? "");
+  // Prefix formula triggers so spreadsheets treat imported text as text.
+  const raw = String(value ?? "");
+  const text = typeof value === "string" && /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
   return /[",\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
 };
 
