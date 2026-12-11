@@ -89,6 +89,8 @@ export const recommendationForWaste = (kind: unknown) =>
   "Inspect the replay timeline and remove the largest source of repeated context.";
 
 const csvCell = (value: unknown) => {
-  const text = String(value ?? "");
+  // Prefix formula triggers so spreadsheets treat imported text as text.
+  const raw = String(value ?? "");
+  const text = typeof value === "string" && /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
   return /[",\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
 };
