@@ -105,6 +105,8 @@ export interface CostEstimate {
   outputTokens: number;
   estimatedUsd: number;
   confidence: number;
+  /** No known rate for this model; estimatedUsd is 0 rather than a guess. */
+  unpriced?: true;
 }
 
 export type WastePatternKind =
