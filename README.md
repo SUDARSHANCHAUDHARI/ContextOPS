@@ -1,6 +1,6 @@
 # ContextOps
 
-[![Version](https://img.shields.io/badge/version-0.1.4-blue.svg)](package.json)
+[![Version](https://img.shields.io/badge/version-0.1.11-blue.svg)](package.json)
 [![Node.js](https://img.shields.io/badge/Node.js-20+-339933.svg)](https://nodejs.org/)
 [![pnpm](https://img.shields.io/badge/pnpm-9.15-F69220.svg)](https://pnpm.io/)
 [![Release](https://img.shields.io/badge/release-local%20developer%20preview-orange.svg)](RELEASE_MEMORY.md)
