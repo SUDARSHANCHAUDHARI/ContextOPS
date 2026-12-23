@@ -28,7 +28,7 @@ importers:
         version: 0.45.4(@types/better-sqlite3@7.6.13)(better-sqlite3@11.10.0)
       hono:
         specifier: ^4.12.30
-        version: 4.13.16
+        version: 4.13.26
       ink:
         specifier: ^5.2.1
         version: 5.2.1(@types/react@19.2.17)(react@19.2.7)
@@ -128,7 +128,7 @@ importers:
         version: link:../../packages/storage
       hono:
         specifier: ^4.6.16
-        version: 4.13.16
+        version: 4.13.26
       next:
         specifier: ^15.1.4
         version: 15.5.29(@babel/core@7.29.7)(@types/node@22.20.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -1669,8 +1669,8 @@ packages:
     resolution: {integrity: sha512-EykJT/Q1KjTWctppgIAgfSO0tKVuZUjhgMr17kqTumMl6Afv3EISleU7qZUzoXDFTAHTDC4NOoG/ZxU3EvlMPQ==}
     engines: {node: '>=8'}
 
-  hono@4.13.16:
-    resolution: {integrity: sha512-AOLOEhvrV+iH92xXCnFr/5+3KjPKcI3xP63XJtX5spAnkznPdHijlIsUTpi7/9EhWqrTCekw5c5zh1K+YsVw7A==}
+  hono@4.13.26:
+    resolution: {integrity: sha512-VHFrQfA69ha3J0bpxZ0P0GgoKVv6vMH6kmhYC5jmWfRrDt3z5GspR7UrCSyDAc63reI9VvsfdWvPUXjzNU3xYQ==}
     engines: {node: '>=16.9.0'}
 
   ieee754@1.2.1:
@@ -3456,7 +3456,7 @@ snapshots:
 
   has-flag@4.0.0: {}
 
-  hono@4.13.16: {}
+  hono@4.13.26: {}
 
   ieee754@1.2.1: {}
 
