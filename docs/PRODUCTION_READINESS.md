@@ -37,7 +37,7 @@ pnpm verify
 - Each CLI scan records a `scan_runs` audit row with scanned paths and parser warnings.
 - `contextops retention` applies local retention to sessions and replay-linked tables.
 - Production builds start from clean generated artifacts and validate the executable CLI output.
-- Publishable packages are constrained to compiled `dist` artifacts.
+- Packages are private, are not published to npm, and expose only compiled `dist` artifacts.
 - The CLI package is packed during verification and checked for binary, type, and dependency metadata.
 
 ## Known Production Gaps
@@ -45,4 +45,4 @@ pnpm verify
 - Parser compatibility needs validation against more real local data shapes.
 - Pricing should be moved to a maintained offline cache or explicit versioned table.
 - The web dashboard needs visual regression coverage before broad release.
-- Package publishing metadata and installer flow still need final naming decisions.
+- The installer flow still needs a final naming decision.

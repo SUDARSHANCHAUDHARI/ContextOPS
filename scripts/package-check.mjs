@@ -1,7 +1,9 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-const publishablePackages = [
+// Private-only by decision (2026-11-07): nothing here goes to npm, so every manifest keeps
+// "private": true. The dist/ESM/exports checks stay because the CLI is built and run locally.
+const distPackages = [
   "apps/cli/package.json",
   "packages/adapters/package.json",
   "packages/analyzer/package.json",
@@ -19,9 +21,9 @@ const privateApps = ["apps/tui/package.json", "apps/web/package.json"];
 
 const failures = [];
 
-for (const manifestPath of publishablePackages) {
+for (const manifestPath of distPackages) {
   const manifest = readManifest(manifestPath);
-  if (manifest.private) failures.push(`${manifest.name} should not be private`);
+  if (manifest.private !== true) failures.push(`${manifest.name} must stay private`);
   if (manifest.type !== "module") failures.push(`${manifest.name} must be ESM`);
   if (manifest.main !== "dist/index.js") failures.push(`${manifest.name} missing dist main`);
   if (manifest.types !== "dist/index.d.ts") failures.push(`${manifest.name} missing dist types`);
